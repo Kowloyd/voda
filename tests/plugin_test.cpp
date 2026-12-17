@@ -217,6 +217,7 @@ String fmt (double v) { return std::abs (v) >= 100 ? String (v, 1) : String (v, 
 
 int main (int argc, char** argv)
 {
+    std::setvbuf (stdout, nullptr, _IONBF, 0);   // unbuffered: a crash log shows the exact test
     ScopedJuceInitialiser_GUI gui;
     Report rep;
     rep.line ("# VODA - test izvjestaj");
@@ -331,6 +332,7 @@ int main (int argc, char** argv)
     StringArray tested;
     for (auto& t : tests)
     {
+        std::printf ("  ... %s\n", t.id.toRawUTF8());
         Scenario a = t.base, b = t.base;
         a.set[t.id] = t.lo; b.set[t.id] = t.hi;
         auto ra = render (a), rb = render (b);

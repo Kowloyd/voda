@@ -35,6 +35,16 @@ jobs:
       - name: Build
         run: cmake --build build --config Release --parallel 4
 
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: VODA-${{ matrix.name }}
+          path: |
+            build/Voda_artefacts/Release/VST3
+            build/Voda_artefacts/Release/AU
+            build/Voda_artefacts/Release/Standalone
+          if-no-files-found: ignore
+
       - name: Run tests
         shell: bash
         run: |
@@ -49,14 +59,4 @@ jobs:
           path: |
             build/report.md
             build/meter_*.png
-          if-no-files-found: ignore
-
-      - name: Upload plugin
-        uses: actions/upload-artifact@v4
-        with:
-          name: VODA-${{ matrix.name }}
-          path: |
-            build/Voda_artefacts/Release/VST3
-            build/Voda_artefacts/Release/AU
-            build/Voda_artefacts/Release/Standalone
           if-no-files-found: ignore
