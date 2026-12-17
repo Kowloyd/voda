@@ -445,7 +445,9 @@ int main (int argc, char** argv)
         {
             proc.meterL = lvl; proc.meterR = lvl;
             for (int k = 0; k < 80; ++k) chs.updateLive();
-            auto img = chs.outMeter.createComponentSnapshot (chs.outMeter.getLocalBounds(), true, 1.0f);
+            // software image: CI machines have no GPU for Direct2D/Metal snapshots
+            Image img (Image::ARGB, chs.outMeter.getWidth(), chs.outMeter.getHeight(), true, SoftwareImageType());
+            { Graphics g (img); chs.outMeter.paintEntireComponent (g, true); }
             File f (File::getCurrentWorkingDirectory().getChildFile (String ("meter_") + name + ".png"));
             f.deleteFile(); FileOutputStream os (f); PNGImageFormat().writeImageToStream (img, os);
         }
