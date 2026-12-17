@@ -1,0 +1,9 @@
+build/
+cmake-build-*/
+.vs/
+.vscode/
+.idea/
+*.wav
+report.md
+meter_*.png
+.DS_Store
