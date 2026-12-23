@@ -28,9 +28,18 @@ Volume, Tune, Key Transpose, Bend i HOLD nisu dio patcha (kao na originalu).
 Selektori: klik prebacuje u sljedeću poziciju, klik na natpis bira tu poziciju, prevlačenje radi kao kod knoba.
 Dupli klik na knob vraća podrazumijevanu vrijednost.
 
+![VODA](docs/voda_gui.png)
+
+**Demo:** [pad + arpeggio, 100 BPM](docs/audio/demo_pad_arp_delay_100bpm.mp3) · [bas arpeggio sa otvaranjem filtera, 80 BPM](docs/audio/demo_bass_arp_80bpm.mp3)
+(skripte: `tools/demo_render.cpp`, `tools/demo_bass_render.cpp`; delay u demoima je dio miksa, ne plugina)
+
+## Instalacija (Windows)
+Na GitHubu otvori **Releases** i skini `VODA-Setup-1.0.0.exe`, pokreni ga i otvori VODA u DAW-u (VST3).
+Bez instalera: `VODA-1.0.0-Windows-x64.zip`, a `VODA.vst3` kopiraj u `C:\Program Files\Common Files\VST3\`.
+
 ## Gotov plugin bez builda
-Svaki push na GitHub automatski builduje plugin za Windows, macOS i Linux (GitHub Actions, `.github/workflows/build.yml`).
-Na GitHubu otvori **Actions → posljednji "Build VODA" → Artifacts** i skini `VODA-Windows`, `VODA-macOS` ili `VODA-Linux`.
+Svaki push na GitHub automatski builduje plugin za Windows i Linux (GitHub Actions, `.github/workflows/build.yml`).
+Na GitHubu otvori **Actions → posljednji "Build VODA" → Artifacts** i skini `VODA-Windows` ili `VODA-Linux`. Tag `vX.Y.Z` pravi i Release sa instalerom.
 Tu je i izvještaj testova (`VODA-test-report-…`).
 
 Na macOS-u nepotpisan plugin može biti blokiran: `xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/VODA.vst3`
